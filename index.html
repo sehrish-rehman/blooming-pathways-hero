@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blooming Pathways — Find your calm</title>
+<meta name="description" content="Premium one-to-one health & mindset coaching. A softer, calmer way to grow." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#080a14; --bg1:#10132a; --bg2:#191d3d;
+  --text:#eef0fb; --muted:rgba(238,240,251,0.62); --faint:rgba(238,240,251,0.34);
+  --c1:#7fe3d0; --c2:#b9a8f0; --c3:#f6c4a6; --line:rgba(190,195,235,0.16);
+  --serif:"Fraunces", Georgia, serif; --sans:"Poppins", system-ui, sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); color:var(--text); overflow-x:hidden; min-height:100vh;
+  background:
+    radial-gradient(120% 90% at 50% 30%, #16193a 0%, #0c0e1e 55%, #070810 100%);
+  -webkit-font-smoothing:antialiased; cursor:none;
+}
+@media (hover:none){ body{cursor:auto} }
+::selection{ background:rgba(127,227,208,0.25); }
+
+#orb{ position:fixed; inset:0; width:100%; height:100%; z-index:1; display:block; }
+/* deep vignette + subtle grain for depth */
+.atmosphere{ position:fixed; inset:0; z-index:2; pointer-events:none;
+  background:
+    radial-gradient(70% 60% at 50% 42%, transparent 40%, rgba(7,8,16,0.55) 100%),
+    radial-gradient(120% 80% at 50% 120%, rgba(7,8,16,0.9), transparent 55%);
+}
+.grain{ position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* custom cursor */
+.cur-dot,.cur-ring{ position:fixed; top:0; left:0; border-radius:50%; pointer-events:none; z-index:60; transform:translate(-50%,-50%); mix-blend-mode:screen; }
+.cur-dot{ width:6px; height:6px; background:var(--c1); }
+.cur-ring{ width:38px; height:38px; border:1px solid rgba(185,168,240,0.5); transition:width .35s var(--ease),height .35s var(--ease),border-color .35s; }
+.cur-ring.hov{ width:64px; height:64px; border-color:var(--c1); }
+@media (hover:none){ .cur-dot,.cur-ring{display:none} }
+
+/* nav */
+header{ position:fixed; top:0; left:0; right:0; z-index:40; }
+.nav{ width:min(92%,1200px); margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:1.6rem 0; }
+.brand{ display:flex; align-items:center; gap:.7rem; }
+.brand .mark{ width:34px; height:34px; border-radius:11px; background:conic-gradient(from 120deg, var(--c3), var(--c2), var(--c1), var(--c3)); filter:saturate(.85) brightness(1.05); box-shadow:0 6px 20px -8px rgba(150,160,240,.7); }
+.brand .name{ font-family:var(--serif); font-weight:500; font-size:1.15rem; letter-spacing:.01em; }
+.nav-right{ display:flex; align-items:center; gap:2rem; }
+.nav-right a{ color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:400; transition:color .3s; cursor:none; }
+.nav-right a:hover{ color:var(--text); }
+.nav-cta{ padding:.6rem 1.3rem; border-radius:100px; border:1px solid var(--line); color:var(--text); background:rgba(255,255,255,0.03); backdrop-filter:blur(8px); }
+
+/* hero */
+.hero{ position:relative; z-index:10; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:7rem 1.5rem 5rem; }
+.kicker{ font-size:.74rem; letter-spacing:.42em; text-transform:uppercase; color:var(--faint); margin-bottom:2.2rem; opacity:0; }
+.kicker b{ color:var(--c2); font-weight:500; }
+h1{ font-family:var(--serif); font-weight:300; line-height:.98; letter-spacing:-.02em;
+  font-size:clamp(3.2rem, 11vw, 8.5rem); margin-bottom:1.6rem; }
+h1 .row{ display:block; overflow:hidden; }
+h1 .row > span{ display:inline-block; transform:translateY(110%); }
+h1 em{ font-style:italic; font-weight:300;
+  background:linear-gradient(100deg,var(--c1),var(--c2) 55%,var(--c3));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.sub{ max-width:540px; color:var(--muted); font-size:clamp(1rem,1.5vw,1.18rem); font-weight:300; line-height:1.7; margin-bottom:2.6rem; opacity:0; transform:translateY(16px); }
+.actions{ display:flex; gap:1rem; align-items:center; opacity:0; transform:translateY(16px); }
+.btn{ display:inline-flex; align-items:center; gap:.6rem; padding:1rem 2.1rem; border-radius:100px; font-weight:500; font-size:.95rem; text-decoration:none; cursor:none;
+  color:#0b0d18; background:linear-gradient(100deg,var(--c1),var(--c2) 60%,var(--c3)); background-size:160% 160%;
+  box-shadow:0 18px 50px -18px rgba(150,160,240,.8); transition:transform .4s var(--ease), background-position .8s var(--ease); }
+.btn:hover{ transform:translateY(-3px); background-position:100% 0; }
+.btn .a{ transition:transform .4s var(--ease); }
+.btn:hover .a{ transform:translateX(5px); }
+.btn-ghost{ color:var(--text); background:transparent; border:1px solid var(--line); box-shadow:none; backdrop-filter:blur(8px); }
+.btn-ghost:hover{ background:rgba(255,255,255,0.04); border-color:rgba(185,168,240,0.45); }
+
+.hint{ position:fixed; bottom:2.2rem; left:50%; transform:translateX(-50%); z-index:10;
+  font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; color:var(--faint); display:flex; flex-direction:column; align-items:center; gap:.7rem; opacity:0; }
+.hint .track{ width:1px; height:42px; background:rgba(238,240,251,0.16); position:relative; overflow:hidden; }
+.hint .track::after{ content:""; position:absolute; top:-50%; left:0; width:100%; height:50%; background:var(--c2); animation:fall 2.4s var(--ease) infinite; }
+@keyframes fall{ 0%{top:-50%} 100%{top:100%} }
+
+@media (max-width:760px){
+  body{cursor:auto} .cur-dot,.cur-ring{display:none}
+  .nav-right a:not(.nav-cta){ display:none; }
+  .actions{ flex-direction:column; }
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important} }
+</style>
+</head>
+<body>
+<canvas id="orb"></canvas>
+<div class="atmosphere"></div>
+<div class="grain"></div>
+<div class="cur-dot"></div><div class="cur-ring"></div>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="mark"></span><span class="name">Blooming Pathways</span></div>
+    <nav class="nav-right">
+      <a href="#">Coaching</a>
+      <a href="#">How it works</a>
+      <a href="#">Stories</a>
+      <a href="#" class="nav-cta">Book a free call</a>
+    </nav>
+  </div>
+</header>
+
+<main class="hero">
+  <p class="kicker"><b>Blooming Pathways</b> &nbsp;·&nbsp; Health &amp; Mindset Coaching</p>
+  <h1>
+    <span class="row"><span data-w>Find your</span></span>
+    <span class="row"><span data-w><em>calm.</em></span></span>
+  </h1>
+  <p class="sub">Premium one-to-one coaching for a quieter mind and a life that finally feels like yours. Breathe in — let's begin.</p>
+  <div class="actions">
+    <a href="#" class="btn">Begin your pathway <span class="a">→</span></a>
+    <a href="#" class="btn btn-ghost">Take a breath</a>
+  </div>
+</main>
+
+<div class="hint"><span>Scroll</span><span class="track"></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* ============================================================
+   Chromatic Liquid Orb — premium calming hero centerpiece
+   ============================================================ */
+(function(){
+  const canvas = document.getElementById('orb');
+  if(typeof THREE === 'undefined'){ return; }
+  let renderer;
+  try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }
+  catch(e){ return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(innerWidth, innerHeight);
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 100);
+  cam.position.set(0,0,5);
+
+  const uniforms = {
+    uTime:{value:0}, uMouse:{value:new THREE.Vector2(0,0)}, uRipple:{value:0},
+    uReveal:{value:0},
+    uCore:{value:new THREE.Color('#171c44')},
+    uC1:{value:new THREE.Color('#7fe3d0')},
+    uC2:{value:new THREE.Color('#b9a8f0')},
+    uC3:{value:new THREE.Color('#f6c4a6')},
+    uSky:{value:new THREE.Color('#2a3170')},
+    uGround:{value:new THREE.Color('#0c0e1e')}
+  };
+
+  const NOISE = `
+    vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+    vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+    vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+    vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+    float snoise(vec3 v){
+      const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);
+      vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+      vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+      vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy; i=mod289(i);
+      vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+      float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+      vec4 j=p-49.0*floor(p*ns.z*ns.z);
+      vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);
+      vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.0-abs(x)-abs(y);
+      vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+      vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0; vec4 sh=-step(h,vec4(0.0));
+      vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+      vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+      vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+      p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+      vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;
+      return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+    }
+    // displacement field as a function of a unit direction
+    float field(vec3 dir, float t, float ripple, vec2 mo){
+      float n = snoise(dir*1.3 + vec3(0.0,0.0,t*0.18));
+      n += 0.5*snoise(dir*2.6 - vec3(t*0.12));
+      n += 0.25*snoise(dir*5.0 + vec3(t*0.22));
+      // gentle ripple from cursor direction
+      float md = dot(normalize(dir), normalize(vec3(mo,0.6)));
+      n += ripple * 0.6 * smoothstep(0.2,1.0,md) * sin(md*10.0 - t*6.0);
+      return n;
+    }
+  `;
+
+  const mat = new THREE.ShaderMaterial({
+    uniforms, transparent:true,
+    vertexShader: NOISE + `
+      uniform float uTime, uRipple, uReveal; uniform vec2 uMouse;
+      varying vec3 vN; varying vec3 vWP; varying float vNz;
+      vec3 displaced(vec3 dir){
+        float amp = 0.16 * uReveal;
+        float breathe = 0.5 + 0.5*sin(uTime*1.05);  // ~6s breath
+        float r = 1.0 + amp*field(dir,uTime,uRipple,uMouse) + breathe*0.03;
+        return dir*r;
+      }
+      void main(){
+        vec3 dir = normalize(position);
+        vec3 t = normalize(cross(dir, vec3(0.0,1.0,0.001)));
+        vec3 b = cross(dir, t);
+        float e = 0.04;
+        vec3 p  = displaced(dir);
+        vec3 pt = displaced(normalize(dir + t*e));
+        vec3 pb = displaced(normalize(dir + b*e));
+        vec3 nrm = normalize(cross(pt-p, pb-p));
+        if(dot(nrm,dir)<0.0) nrm = -nrm;
+        vNz = field(dir,uTime,uRipple,uMouse);
+        vN = normalize(normalMatrix * nrm);
+        vec4 wp = modelMatrix * vec4(p,1.0);
+        vWP = wp.xyz;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      precision highp float;
+      uniform float uTime, uReveal;
+      uniform vec3 uCore,uC1,uC2,uC3,uSky,uGround;
+      varying vec3 vN; varying vec3 vWP; varying float vNz;
+      void main(){
+        vec3 N = normalize(vN);
+        vec3 V = normalize(cameraPosition - vWP);
+        float fres = pow(1.0 - clamp(dot(N,V),0.0,1.0), 2.3);
+
+        // chromatic / iridescent ramp (oil-slick), kept pastel
+        float t = fres*1.1 + (1.0-clamp(dot(N,V),0.0,1.0))*0.5 + vNz*0.35 + uTime*0.04;
+        vec3 irid;
+        irid.r = 0.5 + 0.5*cos(6.2831*(t + 0.00));
+        irid.g = 0.5 + 0.5*cos(6.2831*(t + 0.33));
+        irid.b = 0.5 + 0.5*cos(6.2831*(t + 0.67));
+        // bias toward the three brand chromas
+        vec3 brand = mix(mix(uC1,uC2, irid.r), uC3, irid.b*0.6);
+        irid = mix(brand, irid, 0.35);
+        irid = mix(vec3(0.86,0.89,0.98), irid, 0.9); // soften = calm
+
+        // procedural reflection
+        vec3 R = reflect(-V, N);
+        vec3 sky = mix(uGround, uSky, clamp(R.y*0.5+0.5,0.0,1.0));
+
+        vec3 col = mix(uCore, irid, fres);
+        col += sky * 0.22;
+
+        // soft glassy highlight
+        vec3 L = normalize(vec3(0.4,0.7,0.7));
+        float spec = pow(max(dot(N, normalize(L+V)),0.0), 90.0);
+        col += vec3(1.0) * spec * 0.7;
+
+        // inner luminous fresnel
+        col += uC2 * pow(fres,3.0) * 0.4;
+
+        float a = uReveal;
+        gl_FragColor = vec4(col, a);
+      }
+    `
+  });
+
+  const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, 6), mat);
+  scene.add(orb);
+
+  // halo glow behind
+  function haloTex(){
+    const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d');
+    const g=x.createRadialGradient(128,128,0,128,128,128);
+    g.addColorStop(0,'rgba(150,160,240,0.5)'); g.addColorStop(0.45,'rgba(127,227,208,0.14)'); g.addColorStop(1,'rgba(127,227,208,0)');
+    x.fillStyle=g; x.fillRect(0,0,256,256); return new THREE.CanvasTexture(c);
+  }
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));
+  halo.scale.setScalar(7.5); halo.position.z=-1.6; scene.add(halo);
+
+  // ambient dust
+  const DN = 140; const dp=new Float32Array(DN*3);
+  for(let i=0;i<DN;i++){ dp[i*3]=(Math.random()-0.5)*12; dp[i*3+1]=(Math.random()-0.5)*8; dp[i*3+2]=(Math.random()-0.5)*5-1; }
+  const dg=new THREE.BufferGeometry(); dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
+  const dust=new THREE.Points(dg, new THREE.PointsMaterial({color:0xbfc6f0,size:0.02,transparent:true,opacity:0.5,depthWrite:false,blending:THREE.AdditiveBlending}));
+  scene.add(dust);
+
+  // interaction
+  const mouse={x:0,y:0,tx:0,ty:0}; let ripple=0;
+  window.addEventListener('pointermove',e=>{ mouse.tx=(e.clientX/innerWidth-0.5)*2; mouse.ty=-(e.clientY/innerHeight-0.5)*2; });
+  window.addEventListener('pointerdown',()=>{ ripple=1; });
+  window.addEventListener('resize',()=>{ renderer.setSize(innerWidth,innerHeight); cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); });
+
+  const clock=new THREE.Clock();
+  function loop(){
+    const t=clock.getElapsedTime();
+    mouse.x += (mouse.tx-mouse.x)*0.045; mouse.y += (mouse.ty-mouse.y)*0.045;
+    ripple *= 0.95;
+    uniforms.uTime.value=t; uniforms.uMouse.value.set(mouse.x,mouse.y); uniforms.uRipple.value=ripple;
+    orb.rotation.y = t*0.05 + mouse.x*0.35; orb.rotation.x = mouse.y*0.28;
+    halo.material.opacity = 0.55*uniforms.uReveal.value + ripple*0.2;
+    dust.rotation.y = t*0.01;
+    cam.position.x += (mouse.x*0.3 - cam.position.x)*0.04;
+    cam.position.y += (mouse.y*0.25 - cam.position.y)*0.04;
+    cam.lookAt(0,0,0);
+    renderer.render(scene,cam);
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  /* ---------- GSAP intro ---------- */
+  function intro(){
+    const g = window.gsap;
+    if(!g){
+      uniforms.uReveal.value = 1;
+      document.querySelectorAll('[data-w]').forEach(s=>s.style.transform='none');
+      [['.kicker',1],['.sub',1],['.actions',1],['.hint',1]].forEach(([s])=>{const el=document.querySelector(s); if(el){el.style.opacity=1; el.style.transform='none';}});
+      return;
+    }
+    g.to(uniforms.uReveal,{value:1,duration:2.4,ease:'power2.out'});
+    const tl=g.timeline({delay:0.2});
+    tl.to('.kicker',{opacity:1,duration:1.2,ease:'power2.out'})
+      .to('[data-w]',{y:'0%',duration:1.3,stagger:0.12,ease:'expo.out'},'-=0.8')
+      .to('.sub',{opacity:1,y:0,duration:1.1,ease:'power3.out'},'-=0.7')
+      .to('.actions',{opacity:1,y:0,duration:1.0,ease:'power3.out'},'-=0.8')
+      .to('.hint',{opacity:1,duration:1.0,ease:'power2.out'},'-=0.4');
+  }
+  if(document.readyState==='complete') intro(); else window.addEventListener('load',intro);
+})();
+
+/* ---------- custom cursor ---------- */
+(function(){
+  const dot=document.querySelector('.cur-dot'), ring=document.querySelector('.cur-ring');
+  if(!dot||!ring||!matchMedia('(hover:hover)').matches) return;
+  let rx=0,ry=0,dx=0,dy=0;
+  window.addEventListener('pointermove',e=>{ dx=e.clientX; dy=e.clientY; dot.style.transform=`translate(${dx}px,${dy}px) translate(-50%,-50%)`; });
+  (function f(){ rx+=(dx-rx)*0.18; ry+=(dy-ry)*0.18; ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(f); })();
+  document.addEventListener('pointerover',e=>{ if(e.target.closest('a,button')) ring.classList.add('hov'); });
+  document.addEventListener('pointerout',e=>{ if(e.target.closest('a,button')) ring.classList.remove('hov'); });
+})();
+</script>
+</body>
+</html>
